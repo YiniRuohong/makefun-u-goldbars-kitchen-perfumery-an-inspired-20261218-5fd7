@@ -1,2 +1,2 @@
 export const SENTENCE =
-  "Libre-ish 10 g: lavender 3, mandarin 2, blackcurrant 1, petitgrain 1, orange blossom 1, jasmine 1, musk .5, vanilla .3, cedar .1, ambergris .1. Stir, sit 3 weeks, patch-test. Rich, allegedly.";
+  "Libre-ish 10 g: alcohol 7, lavender 1, mandarin 0.5, blackcurrant 0.3, petitgrain 0.3, orange blossom 0.3, jasmine 0.2, musk/vanilla/cedar/ambergris 0.1 each. Stir, hide 3 weeks, patch-test wrist.";

@@ -2,27 +2,35 @@ import { mkdirSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ENTRY =
-  "Libre-ish 10 g: lavender 3, mandarin 2, blackcurrant 1, petitgrain 1, orange blossom 1, jasmine 1, musk .5, vanilla .3, cedar .1, ambergris .1. Stir, sit 3 weeks, patch-test. Rich, allegedly.";
+import { SENTENCE } from "./sentence.ts";
 
 export function validateEntry(text: string): string {
   const length = text.length;
   if (length < 1 || length > 199) {
-    throw new Error("entry must be 1-199 characters, got " + length);
+    throw new Error(`entry must be 1-199 characters, got ${length}`);
+  }
+  if (text !== text.trimEnd()) {
+    throw new Error("entry must not end with whitespace");
   }
   return text;
 }
 
-function main(): void {
+function writeEntry(entry: string): string {
   const outPath = process.env.MAKEFUN_OUTPUT ?? "/output/entry.txt";
   mkdirSync(dirname(outPath), { recursive: true });
-
-  const entry = validateEntry(ENTRY);
   writeFileSync(outPath, entry, "utf8");
+  return outPath;
+}
 
-  console.log("wrote " + outPath);
+function main(): void {
+  const entry = validateEntry(SENTENCE);
+  if (entry.length < 1 || entry.length > 199 || entry !== entry.trimEnd()) {
+    throw new Error("sentence assertion failed");
+  }
+  const outPath = writeEntry(entry);
+  console.log(`wrote ${outPath}`);
   console.log(entry);
-  console.log("length: " + entry.length);
+  console.log(`length: ${entry.length}`);
 }
 
 const isDirectRun =
